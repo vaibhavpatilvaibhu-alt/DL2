@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: crackvision-ai
+    runtime: python
+    plan: starter            # persistent disk requires a paid plan
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATA_DIR
+        value: /var/data
+      - key: MODEL_PATH
+        value: /var/data/crack_cnn.keras   # upload model here, or set MODEL_URL
+      - key: MODEL_URL
+        sync: false                         # optional: direct-download URL of crack_cnn.keras
+      - key: ADMIN_EMAIL
+        sync: false                         # this email becomes admin on registration
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

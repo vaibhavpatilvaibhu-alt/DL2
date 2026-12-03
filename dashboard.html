@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="mb-0">Dashboard</h2><a href="{{ url_for('upload') }}" class="btn btn-primary"><i class="bi bi-cloud-upload"></i> Quick upload</a></div>
+<div class="row g-3 mb-4">
+{% for label, v, icon in [('Images analyzed', s.total, 'images'), ('Cracks detected', s.crack, 'exclamation-triangle'), ('No crack', s.no_crack, 'check-circle')] %}
+<div class="col-md-4"><div class="card stat h-100"><div class="card-body d-flex justify-content-between"><div><div class="text-muted">{{ label }}</div><div class="display-6">{{ v }}</div></div><i class="bi bi-{{ icon }} fs-1 opacity-50"></i></div></div></div>{% endfor %}</div>
+<div class="row g-3"><div class="col-lg-5"><div class="card h-100"><div class="card-body"><h5>Prediction summary</h5><canvas id="pie" height="200"></canvas></div></div></div>
+<div class="col-lg-7"><div class="card h-100"><div class="card-body"><h5>Analyses per day</h5><canvas id="trend" height="200"></canvas></div></div></div></div>
+<div class="card mt-4"><div class="card-body"><h5>Recent analyses</h5>
+{% if recent %}<div class="table-responsive"><table class="table align-middle"><tbody>{% for a in recent %}<tr><td><img src="{{ url_for('image', id=a.id) }}" class="thumb"></td><td>{{ a.original_name }}</td>
+<td><span class="badge {{ 'bg-danger' if a.prediction=='Crack' else 'bg-success' }}">{{ a.prediction }}</span></td><td>{{ '%.1f'|format(a.confidence) }}%</td><td>{{ a.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td><a href="{{ url_for('history_detail', id=a.id) }}">View</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="text-muted mb-0">No analyses yet. Upload your first image.</p>{% endif %}</div></div>{% endblock %}
+{% block scripts %}<script>
+new Chart(document.getElementById('pie'),{type:'doughnut',data:{labels:['Crack','No Crack'],datasets:[{data:[{{ s.crack }},{{ s.no_crack }}],backgroundColor:['#dc3545','#198754']}]}});
+new Chart(document.getElementById('trend'),{type:'line',data:{labels:{{ trend.labels|tojson }},datasets:[{label:'Analyses',data:{{ trend.values|tojson }},borderColor:'#1a73e8',tension:.3}]},options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+</script>{% endblock %}

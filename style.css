@@ -1,0 +1,9 @@
+:root{--g-blue:#1a73e8}body{font-family:'Google Sans','Roboto',system-ui,sans-serif;transition:background .3s,color .3s}
+.sidebar{width:250px;min-height:100vh;display:flex;flex-direction:column;border-right:1px solid var(--bs-border-color);background:var(--bs-tertiary-bg)}
+.brand{font-weight:700;font-size:1.25rem;color:var(--g-blue)}.sidebar .nav-link{border-radius:2rem;color:var(--bs-body-color);padding:.6rem 1rem;margin:2px 0;transition:.2s}
+.sidebar .nav-link:hover{background:rgba(26,115,232,.12);color:var(--g-blue)}.sidebar .nav-link i{margin-right:.5rem}.content{min-width:0}
+.card{border-radius:1rem;transition:transform .2s,box-shadow .2s}.stat:hover,.card-img-top:hover{transform:translateY(-2px)}.stat:hover{box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.auth-card{max-width:420px}.thumb{width:48px;height:48px;object-fit:cover;border-radius:.5rem}.hist-img{height:180px;object-fit:cover}
+.dropzone{border:2px dashed var(--bs-border-color);border-radius:1rem;cursor:pointer;transition:.2s}.dropzone.over,.dropzone:hover{border-color:var(--g-blue);background:rgba(26,115,232,.06)}
+.result-card{border-width:2px}.btn-primary{background:var(--g-blue);border-color:var(--g-blue)}
+@media(max-width:991.98px){.sidebar{min-height:auto}}

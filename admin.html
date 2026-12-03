@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block content %}
+<h2>Admin Dashboard</h2><div class="row g-3 mb-4">
+{% for l, v in [('Registered users', users), ('Images analyzed', s.total), ('Crack detections', s.crack), ('No-crack detections', s.no_crack)] %}<div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="text-muted">{{ l }}</div><div class="display-6">{{ v }}</div></div></div></div>{% endfor %}</div>
+<div class="row g-3"><div class="col-lg-6"><div class="card"><div class="card-body"><h5>Analyses per day (all users)</h5><canvas id="t"></canvas></div></div></div>
+<div class="col-lg-6"><div class="card"><div class="card-body"><h5>Recent activity</h5><div class="table-responsive"><table class="table table-sm"><tbody>{% for l in logs %}<tr><td>{{ l.timestamp.strftime('%m-%d %H:%M') }}</td><td>{{ l.user.name if l.user else '-' }}</td><td>{{ l.activity }}</td></tr>{% endfor %}</tbody></table></div></div></div></div></div>{% endblock %}
+{% block scripts %}<script>new Chart(document.getElementById('t'),{type:'bar',data:{labels:{{ trend.labels|tojson }},datasets:[{label:'Analyses',data:{{ trend.values|tojson }},backgroundColor:'#1a73e8'}]},options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});</script>{% endblock %}

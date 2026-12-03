@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="text-center py-5 hero"><h1 class="display-4 fw-bold"><i class="bi bi-bounding-box-circles text-primary"></i> CrackVision AI</h1>
+<p class="lead">AI-Powered Structural Crack Detection</p>
+<p class="text-muted mx-auto" style="max-width:560px">Upload a photo of a concrete surface or wall and a convolutional neural network screens it for visible cracks.</p>
+<a class="btn btn-primary btn-lg m-1" href="{{ url_for('register') }}">Get started</a><a class="btn btn-outline-primary btn-lg m-1" href="{{ url_for('login') }}">Log in</a></div>{% endblock %}
